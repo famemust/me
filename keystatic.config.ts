@@ -61,7 +61,7 @@ export default config({
         }),
         affiliateLabel: fields.text({
           label: 'Affiliate Button Label',
-          defaultValue: 'เช็คราคาล่าสุด',
+          defaultValue: 'เช็คราคา',
         }),
         pros: fields.array(fields.text({ label: 'Pro' }), {
           label: 'Pros (ข้อดี)',

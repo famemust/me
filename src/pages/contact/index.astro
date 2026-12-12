@@ -1,0 +1,47 @@
+---
+export const prerender = true;
+
+import MainLayout from '../../layouts/MainLayout.astro';
+---
+
+<MainLayout title="ติดต่อเรา — famemust" description="ติดต่อสอบถาม ร่วมงาน รีวิวสินค้า หรือปรึกษาด้านงานออกแบบพัฒนาเว็บกับ famemust">
+  <section class="mx-auto max-w-3xl">
+    <span class="rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-400 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+      Contact
+    </span>
+    <h1 class="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-main)]">
+      ติดต่อเรา
+    </h1>
+    <p class="mt-2 text-[var(--text-muted)]">
+      ติดต่องานรีวิวสินค้า โฆษณา พัฒนาเว็บไซต์ หรือสอบถามข้อมูลเพิ่มเติมได้ที่ช่องทางด้านล่างครับ
+    </p>
+
+    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div class="rainbow-glow-card p-6">
+        <p class="text-xs font-semibold uppercase tracking-wider text-blue-500 mb-2">Email</p>
+        <h2 class="text-lg font-bold text-[var(--text-main)] mb-1">ส่งอีเมลถึง famemust</h2>
+        <p class="text-sm text-[var(--text-muted)] mb-4">สำหรับติดต่องานรีวิว สปอนเซอร์ และโปรเจกต์เว็บไซต์</p>
+        <a
+          href="mailto:hello@famemust.site"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-blue-500 hover:underline"
+        >
+          <span>hello@famemust.site</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="rounded-3xl border border-black/10 dark:border-white/10 bg-[var(--bg-card)] p-6">
+        <p class="text-xs font-semibold uppercase tracking-wider text-violet-500 mb-2">Portfolio</p>
+        <h2 class="text-lg font-bold text-[var(--text-main)] mb-1">ดูผลงานที่ผ่านมา</h2>
+        <p class="text-sm text-[var(--text-muted)] mb-4">รวมเคสสตัดดีและงานออกแบบพัฒนาเว็บของ famemust</p>
+        <a
+          href="/work"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-violet-500 hover:underline"
+        >
+          <span>ดูผลงานทั้งหมด</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</MainLayout>
