@@ -1,0 +1,58 @@
+---
+export const prerender = true;
+
+import { getCollection } from 'astro:content';
+import MainLayout from '../../layouts/MainLayout.astro';
+
+const reviews = await getCollection('review');
+---
+
+<MainLayout title="Famemust Review — รีวิวสินค้าคัดสรร">
+  <section class="mb-10">
+    <span class="rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-400 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+      Famemust Review
+    </span>
+    <h1 class="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-main)]">
+      รีวิวสินค้าและซอฟต์แวร์
+    </h1>
+    <p class="mt-2 text-[var(--text-muted)]">
+      ทดสอบและใช้งานจริงทุกชิ้น พร้อมสรุปข้อดี ข้อสังเกต และคะแนนอย่างตรงไปตรงมา
+    </p>
+  </section>
+
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {
+      reviews.map((item) => (
+        <article class="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 flex flex-col justify-between transition-all hover:bg-[var(--bg-card-hover)]">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="rounded-full border border-[var(--border-color)] px-3 py-0.5 text-xs font-medium uppercase text-[var(--text-muted)]">
+                {item.data.category}
+              </span>
+              <span class="rounded-lg bg-amber-500/15 px-2.5 py-1 text-xs font-bold text-amber-500 dark:text-amber-400">
+                ★ {item.data.rating.toFixed(1)} / 10
+              </span>
+            </div>
+            <h2 class="text-xl font-bold text-[var(--text-main)] mb-2.5">
+              <a
+                href={`/review/${item.data.category}/${item.id}`}
+                class="hover:underline decoration-2 underline-offset-4"
+              >
+                {item.data.title}
+              </a>
+            </h2>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed">{item.data.summary}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-[var(--border-color)] flex items-center justify-between">
+            <a
+              href={`/review/${item.data.category}/${item.id}`}
+              class="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+            >
+              อ่านรีวิว →
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+</MainLayout>

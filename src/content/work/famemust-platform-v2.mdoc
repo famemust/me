@@ -1,0 +1,17 @@
+---
+title: Famemust Platform v2 — Bento Architecture
+client: famemust Studio
+role: Full-Stack Architecture & UI Design
+liveUrl: https://famemust.site
+year: "2026"
+---
+
+## แนวคิดการออกแบบระบบ
+
+โปรเจกต์ **Famemust Platform v2** ถูกออกแบบมาให้โหลดเร็วระดับ Edge-first บน Cloudflare โดยใช้ **Astro** ร่วมกับ **Keystatic CMS** เพื่อแยกโครงสร้างเนื้อหา Markdown/Markdoc ออกจากโค้ดอย่างสะอาด
+
+### ไฮไลต์ทางเทคนิค
+
+- **Hybrid Rendering:** หน้าบ้านทุกหน้าเปิด `prerender = true` เพื่อความเร็วสูงสุด ขณะที่ `/keystatic` ทำงานบน Server Mode
+- **Asymmetric Bento Grid:** จัดวางคอนเทนต์หลักแบบ 7/5 คอลัมน์ เน้นจุดโฟกัสสายตาที่รีวิวเรือธง
+- **Mobile-First Review UX:** ออกแบบ Sticky Bottom Affiliate Bar และ Specs Accordion ให้ใช้งานมือเดียวบนมือถือได้สะดวก

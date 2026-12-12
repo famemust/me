@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="famemust-prism-dark" x1="15%" y1="88%" x2="88%" y2="12%">
+      <stop offset="0%" stop-color="#FF3D68" />
+      <stop offset="28%" stop-color="#FF9100" />
+      <stop offset="52%" stop-color="#00C853" />
+      <stop offset="76%" stop-color="#00B0FF" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+  </defs>
+
+  <!-- ตัว F -->
+  <path
+    d="M 54 104 L 220 104 L 129 172 L 109 157 L 109 215 L 225 215 L 225 251 L 200 270 L 109 270 L 109 340 L 54 381 Z"
+    fill="#FFFFFF"
+  />
+
+  <!-- ปีกสีรุ้ง + ขาตัว M -->
+  <path
+    d="M 137 177 L 345 21 L 300 104 L 300 195 L 245 236 L 245 156 L 177 207 Z"
+    fill="url(#famemust-prism-dark)"
+  />
+</svg>

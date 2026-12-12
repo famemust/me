@@ -1,0 +1,80 @@
+---
+export const prerender = true;
+
+import { getCollection, render } from 'astro:content';
+import MainLayout from '../../layouts/MainLayout.astro';
+
+export async function getStaticPaths() {
+  const works = await getCollection('work');
+  return works.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://famemust.site';
+
+const workSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Work', item: `${siteUrl}/work` },
+        { '@type': 'ListItem', position: 3, name: entry.data.title, item: `${siteUrl}/work/${entry.id}` },
+      ],
+    },
+    {
+      '@type': 'CreativeWork',
+      name: entry.data.title,
+      creator: { '@type': 'Organization', name: 'famemust' },
+      image: `${siteUrl}/images/work-cover.webp`,
+      ...(entry.data.liveUrl ? { url: entry.data.liveUrl } : {}),
+    },
+  ],
+};
+---
+
+<MainLayout title={`${entry.data.title} — Famemust Work`} image="/images/work-cover.webp">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(workSchema)} />
+  <article class="mx-auto max-w-3xl">
+    <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 text-xs sm:text-sm text-[var(--text-muted)]">
+      <a href="/" class="hover:text-[var(--text-main)]">Home</a>
+      <span>/</span>
+      <a href="/work" class="hover:text-[var(--text-main)]">Work</a>
+    </nav>
+
+    <header class="mb-8">
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <span class="rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-400 px-3 py-1 text-xs font-semibold">
+          {entry.data.role}
+        </span>
+        <span class="text-xs text-[var(--text-muted)]">Client: {entry.data.client}</span>
+        <span class="text-xs text-[var(--text-muted)]">• {entry.data.year}</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-main)] leading-tight mb-4">
+        {entry.data.title}
+      </h1>
+      {
+        entry.data.liveUrl && (
+          <a
+            href={entry.data.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-4 py-2 text-sm font-semibold text-[var(--text-main)] hover:bg-[var(--bg-card-hover)] transition-colors"
+          >
+            <span>เปิดดูเว็บไซต์จริง</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+    </header>
+
+    <div class="prose-famemust rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 sm:p-8">
+      <Content />
+    </div>
+  </article>
+</MainLayout>

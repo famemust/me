@@ -1,0 +1,160 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const {
+  title = 'famemust — Review, Lifestyle & Work',
+  description = 'พื้นที่รวมรีวิวสินค้าคัดสรร ไลฟ์สไตล์ สุขภาพ และผลงานดิจิทัลโดย famemust',
+  image = '/images/review-cover.webp',
+  type = 'website',
+  noindex = true,
+} = Astro.props;
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://famemust.site';
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const ogImageUrl = new URL(image, siteUrl).toString();
+
+const globalSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: 'famemust',
+      url: siteUrl,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${siteUrl}/images/logo-full.png`,
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: siteUrl,
+      name: 'famemust',
+      publisher: { '@id': `${siteUrl}/#organization` },
+      inLanguage: 'th-TH',
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="th" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href="/images/logo-full.png" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="famemust" />
+    <meta property="og:locale" content="th_TH" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Non-blocking Fonts (LCP / FCP Optimization) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      />
+    </noscript>
+
+    <!-- Global WebSite + Organization Schema (SEO / GEO / AEO) -->
+    <script type="application/ld+json" set:html={JSON.stringify(globalSchema)} />
+
+    <!-- Prevent FOUC: Default to Dark Mode (#0B0D11) -->
+    <script is:inline>
+      (function () {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+
+    <slot name="head" />
+  </head>
+  <body class="antialiased selection:bg-blue-500/30 selection:text-blue-200">
+    <!-- Rainbow Reading Progress Bar (3px fixed top, GPU-composited) -->
+    <div
+      id="reading-progress"
+      class="fixed top-0 left-0 z-[60] h-[3px] w-full rainbow-gradient origin-left transition-transform duration-75 ease-out pointer-events-none"
+      style="transform: scaleX(0.35);"
+      role="progressbar"
+      aria-label="Reading progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+    </div>
+
+    <Navbar />
+
+    <main class="mx-auto max-w-6xl px-4 sm:px-6 pt-24 sm:pt-28 pb-24">
+      <slot />
+    </main>
+
+    <footer class="border-t border-[var(--border-color)] py-10 text-center text-sm text-[var(--text-muted)]">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p>© {new Date().getFullYear()} famemust. Built with Astro, Tailwind & Keystatic.</p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="/review" class="hover:text-[var(--text-main)] transition-colors">Review</a>
+          <a href="/lifestyle" class="hover:text-[var(--text-main)] transition-colors">Lifestyle</a>
+          <a href="/work" class="hover:text-[var(--text-main)] transition-colors">Work</a>
+          <a href="/free-tools" class="hover:text-[var(--text-main)] transition-colors">Free Tools</a>
+          <a href="/llms.txt" class="hover:text-[var(--text-main)] transition-colors">llms.txt</a>
+          <a href="/sitemap.xml" class="hover:text-[var(--text-main)] transition-colors">Sitemap</a>
+          <a href="/keystatic" class="hover:text-[var(--text-main)] transition-colors">CMS</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const bar = document.getElementById('reading-progress');
+      const updateProgress = () => {
+        if (!bar) return;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight =
+          document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const ratio = docHeight > 0 ? Math.min(1, Math.max(0.15, scrollTop / docHeight)) : 1;
+        bar.style.transform = `scaleX(${ratio})`;
+        bar.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+      updateProgress();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+---
+export const prerender = true;
+
+import { getCollection, render } from 'astro:content';
+import MainLayout from '../../layouts/MainLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('healthy');
+  return posts.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<MainLayout title={`${entry.data.title} — Famemust Healthy`} description={entry.data.summary}>
+  <article class="mx-auto max-w-3xl">
+    <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 text-xs sm:text-sm text-[var(--text-muted)]">
+      <a href="/" class="hover:text-[var(--text-main)]">Home</a>
+      <span>/</span>
+      <a href="/healthy" class="hover:text-[var(--text-main)]">Healthy</a>
+    </nav>
+
+    <header class="mb-8">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-3 py-1 text-xs font-semibold">
+          {entry.data.tag}
+        </span>
+        {
+          entry.data.publishedAt && (
+            <time class="text-xs text-[var(--text-muted)]">
+              {entry.data.publishedAt.toLocaleDateString('th-TH', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+              })}
+            </time>
+          )
+        }
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-main)] leading-tight mb-4">
+        {entry.data.title}
+      </h1>
+      <p class="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed">
+        {entry.data.summary}
+      </p>
+    </header>
+
+    <div class="prose-famemust rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 sm:p-8">
+      <Content />
+    </div>
+  </article>
+</MainLayout>
