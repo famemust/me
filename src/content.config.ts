@@ -13,7 +13,21 @@ const review = defineCollection({
       summary: z.string(),
       rating: z.number().min(0).max(10).default(9.0),
       affiliateUrl: z.string().url().optional(),
-      affiliateLabel: z.string().default('เช็คราคาล่าสุด'),
+      affiliateLabel: z.string().default('เช็คราคา'),
+      affiliateLinks: z
+        .array(
+          z.object({
+            storeName: z.string(),
+            storeBrand: z
+              .enum(['shopee', 'thaiwatsadu', 'thaimart', 'lazada', 'amazon', 'custom'])
+              .default('shopee'),
+            customLogo: image().optional(),
+            price: z.string().optional(),
+            note: z.string().optional(),
+            url: z.string().url(),
+          })
+        )
+        .default([]),
       pros: z.array(z.string()).default([]),
       cons: z.array(z.string()).default([]),
       specs: z

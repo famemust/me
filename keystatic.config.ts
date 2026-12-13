@@ -57,12 +57,52 @@ export default config({
           validation: { min: 0, max: 10 },
         }),
         affiliateUrl: fields.url({
-          label: 'Affiliate URL',
+          label: 'Affiliate URL (ลิงก์หลักสำรอง)',
         }),
         affiliateLabel: fields.text({
           label: 'Affiliate Button Label',
           defaultValue: 'เช็คราคา',
         }),
+        affiliateLinks: fields.array(
+          fields.object({
+            storeName: fields.text({
+              label: 'ชื่อร้านค้า (เช่น Shopee, Thaiwatsadu, Thaimart)',
+            }),
+            storeBrand: fields.select({
+              label: 'โลโก้ร้านสำเร็จรูป',
+              options: [
+                { label: 'Shopee', value: 'shopee' },
+                { label: 'Thaiwatsadu (ไทวัสดุ)', value: 'thaiwatsadu' },
+                { label: 'Thaimart (ไทยมาร์ท)', value: 'thaimart' },
+                { label: 'Lazada', value: 'lazada' },
+                { label: 'Amazon', value: 'amazon' },
+                { label: 'ร้านอื่นๆ (ใช้โลโก้ที่อัปโหลด)', value: 'custom' },
+              ],
+              defaultValue: 'shopee',
+            }),
+            customLogo: fields.image({
+              label: 'อัปโหลดโลโก้ร้าน (ถ้าต้องการใช้รูปเอง)',
+              directory: 'src/assets/images/uploads',
+              publicPath: '../../assets/images/uploads/',
+            }),
+            price: fields.text({
+              label: 'ราคา (เช่น ฿2,990)',
+            }),
+            note: fields.text({
+              label: 'หมายเหตุสั้น (เช่น ส่งฟรี / ประกันศูนย์)',
+            }),
+            url: fields.url({
+              label: 'ลิงก์ Affiliate',
+            }),
+          }),
+          {
+            label: 'ตัวเลือกเช็คราคา (หลายร้านค้า / Affiliate Pop-up)',
+            itemLabel: (props) =>
+              props.fields.storeName.value
+                ? `${props.fields.storeName.value}${props.fields.price.value ? ` (${props.fields.price.value})` : ''}`
+                : 'ร้านค้าใหม่',
+          }
+        ),
         pros: fields.array(fields.text({ label: 'Pro' }), {
           label: 'Pros (ข้อดี)',
           itemLabel: (props) => props.value || 'ข้อดี',
